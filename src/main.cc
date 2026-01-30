@@ -48,7 +48,7 @@ void __cdecl threadWritePipe(HANDLE inputPipeWrite, HANDLE hChildProcess) {
         // ! otherwise there will be a magical bug.
         char buffer[1024]{};
         ::ReadFile(hConsole, buffer, bufferSize, &readSize, NULL);
-        writeSuccess = ::WriteFile(hPipe, buffer, static_cast<DWORD>(std::strlen(buffer)), &writtenSize, NULL);
+        writeSuccess = ::WriteFile(hPipe, buffer, readSize, &writtenSize, NULL);
     } while (writeSuccess);
     ::TerminateProcess(hChildProcess, 0);
 }
