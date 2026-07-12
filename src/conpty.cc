@@ -16,7 +16,12 @@ bool ConPty::Start(std::string&& commandLine, short col, short row) noexcept {
     const HANDLE hStdin{ ::GetStdHandle(STD_INPUT_HANDLE) };
     DWORD consoleMode = 0;
     ::GetConsoleMode(hStdin, &consoleMode);
-    ::SetConsoleMode(hStdin, consoleMode & ~ENABLE_ECHO_INPUT & ~ENABLE_LINE_INPUT);
+    consoleMode &= ~ENABLE_ECHO_INPUT;
+    consoleMode &= ~ENABLE_LINE_INPUT;
+    consoleMode |= ENABLE_VIRTUAL_TERMINAL_INPUT;
+
+    ::SetConsoleMode(hStdin, consoleMode);
+
 
     return true;
 }

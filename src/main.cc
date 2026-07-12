@@ -18,7 +18,7 @@ int main(void) {
 
     bool closed = false;
     ConPty pty{};
-    if (!pty.Start("powershell.exe", col, row)) return -1;
+    if (!pty.Start("cmd.exe", col, row)) return -1;
     
     std::thread outputThread{ [&closed](HANDLE OutsideRead) {
         raii::unique_handle overlappedEvent{ ::CreateEventExW(

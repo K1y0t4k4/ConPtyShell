@@ -1,8 +1,10 @@
 #pragma once
 
 #include <windows.h>
+#include <winhttp.h>
 
 
+// use to automatically manage handle by RAII
 namespace raii {
     class noncopyable {
     protected:
@@ -33,11 +35,11 @@ namespace raii {
             other.element_ = HandleType();
         }
         unique_any& operator =(unique_any&& other) noexcept {
-            if (this == &other)
-                return *this;
-
-            reset(other.element_);
-            other.element_ = HandleType();
+            if (this != &other) {
+                reset(other.element_);
+                other.element_ = HandleType();
+            }
+            return *this;
         }
 
         void reset(HandleType handle = HandleType()) noexcept {
@@ -79,6 +81,7 @@ namespace raii {
 
     using unique_handle = unique_any<HANDLE, decltype(&::CloseHandle), ::CloseHandle>;
     using unique_hpc = unique_any<HPCON, decltype(&::ClosePseudoConsole), ::ClosePseudoConsole>;
+    using unique_hinternet = unique_any<HINTERNET, decltype(&::WinHttpCloseHandle), ::WinHttpCloseHandle>;
 
 
     class unique_process_information: public noncopyable {
